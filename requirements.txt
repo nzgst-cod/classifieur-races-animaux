@@ -1,0 +1,12 @@
+# Versions de la session où les résultats ont été obtenus (voir le carnet de bord).
+# scikit-learn doit rester en 1.6.1 : un modèle enregistré peut ne pas se recharger avec une autre version.
+scikit-learn==1.6.1
+torch
+torchvision
+numpy
+pillow
+matplotlib
+tqdm
+joblib
+gradio
+jupyter

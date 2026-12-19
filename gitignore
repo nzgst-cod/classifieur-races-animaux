@@ -1,0 +1,10 @@
+# Données téléchargées (environ 800 Mo) : ne jamais les envoyer sur GitHub
+data/
+
+# Poids intermédiaires et caches
+*.pt
+*.npz
+.ipynb_checkpoints/
+__pycache__/
+.vscode/
+.DS_Store
