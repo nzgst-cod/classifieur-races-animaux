@@ -12,6 +12,7 @@ import streamlit as st
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 MODELS_DIR = Path(__file__).resolve().parent.parent / "models"
+ONNX_PATH = MODELS_DIR / "resnet18_extractor.onnx"
 CHOSEN = ["Abyssinian", "Bengal", "Birman", "Persian", "Siamese",
           "beagle", "boxer", "pug", "samoyed", "shiba inu"]
 SEUIL = 0.4
@@ -22,7 +23,10 @@ STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
 
 @st.cache_resource
 def load_models():
-    session = ort.InferenceSession(str(MODELS_DIR / "resnet18_extractor.onnx"),
+    options = ort.SessionOptions()
+    options.intra_op_num_threads = 1   # évite les erreurs de threads dans les conteneurs restreints
+    options.inter_op_num_threads = 1
+    session = ort.InferenceSession(str(ONNX_PATH), sess_options=options,
                                    providers=["CPUExecutionProvider"])
     clf = joblib.load(MODELS_DIR / "clf_final.joblib")
     assert list(clf.classes_) == list(range(10))
@@ -51,6 +55,11 @@ def predict_proba(img):
 
 
 st.set_page_config(page_title="Races de chats et de chiens", layout="centered")
+
+# Garde-fou : un fichier ONNX de quelques Ko ne contient que le graphe, sans les poids.
+if not ONNX_PATH.exists() or ONNX_PATH.stat().st_size < 1_000_000:
+    st.error("Le fichier du modèle ONNX est manquant ou incomplet (moins de 1 Mo).")
+    st.stop()
 st.title("Reconnaissance de 10 races de chats et de chiens")
 st.write("Races reconnues : " + ", ".join(CHOSEN) + ". "
          "Un autre animal recevra quand même une réponse parmi ces 10 races.")
