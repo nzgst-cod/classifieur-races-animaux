@@ -94,4 +94,4 @@ requirements.txt                  dépendances
 
 ## Auteur
 
-KABINDA NZE-NGUEMA Gaston H. : https://nzgst-cod.github.io
+NZE Gaston H. : https://nzgst-cod.github.io
