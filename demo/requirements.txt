@@ -1,0 +1,8 @@
+# Dépendances de la démo (fichier lu en priorité dans le dossier de l'application).
+# scikit-learn doit rester en 1.6.1 : un modèle enregistré peut ne pas se recharger avec une autre version.
+streamlit
+onnxruntime
+numpy
+pillow
+scikit-learn==1.6.1
+joblib
