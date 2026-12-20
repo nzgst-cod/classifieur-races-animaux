@@ -64,17 +64,19 @@ Le modèle retenu est enregistré dans `models/clf_final.joblib` (environ 41 Ko)
 
 ## Démo
 
-La section 9 du notebook lance une interface Gradio (`LANCER_DEMO = True`). Ne dépose pas de photos de personnes.
+Démo en ligne : https://classifieur-races-animaux-2nbxbmcmborsyndgmatgcf.streamlit.app/
 
+L'application se met en veille après une période sans visite : le premier chargement peut être lent. Elle tourne sur processeur, avec ResNet18 exporté au format ONNX (onnxruntime), donc sans PyTorch. Ne dépose pas de photos de personnes.
 
 
 ## Contenu du dépôt
 
-```
 classifieur_races_animaux.ipynb   notebook complet
-models/clf_final.joblib           modèle retenu
-requirements.txt                  dépendances
-```
+demo/streamlit_app.py             application Streamlit
+demo/requirements.txt             dépendances de la démo
+models/clf_final.joblib           classifieur retenu
+models/resnet18_extractor.onnx    extracteur ResNet18 exporté en ONNX
+requirements.txt                  dépendances du notebook
 
 ## Licence et attribution
 
